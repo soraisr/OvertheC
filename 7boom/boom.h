@@ -1,6 +1,4 @@
-#ifndef BOOM_H
-#define BOOM_H
-
+#pragma once
 #define SIZE 100
 #define MAX_SCORE 100
 #define MIN_LIVES 0
@@ -19,7 +17,7 @@ int has_digit_seven(int num);
  * @param num The number to check.
  * @return 1 if num is a boom number, otherwise 0.
  */
-int is_boom(int num);
+int is_boom(const int num);
 
 /*
  * Checks whether the user's input is equal to "boom", case-insensitively.
@@ -31,10 +29,10 @@ int is_input_boom(const char* input);
 /*
  * Converts a string to a number.
  * @param input The input string to convert.
- * @param out_num Pointer to a long variable where the converted number will be stored.
+ * @param out_num Pointer to a int variable where the converted number will be stored.
  * @return 1 if conversion succeeded, otherwise 0.
  */
-int string_to_num(const char* input, long* out_num);
+int string_to_num(const char* input, int* out_num);
 
 /**
  * Reads user input from standard input into a buffer.
@@ -42,7 +40,7 @@ int string_to_num(const char* input, long* out_num);
  * @param size The size of the input buffer.
  * @return 1 if input was read successfully, otherwise 0.
  */
-int get_user_input(char* input, size_t size);
+int get_user_input(char* input, const int size);
 
 /**
  * Checks whether the user's input is correct for the current game number.
@@ -51,7 +49,7 @@ int get_user_input(char* input, size_t size);
  * @param current_num The current expected number in the game.
  * @return 1 if the input is correct, otherwise 0.
  */
-int check_input(const char* input, int current_num);
+int check_input(const char* input, size_t current_num);
 
 /**
  * Prints the final game message according to the player's score.
@@ -60,5 +58,4 @@ int check_input(const char* input, int current_num);
  */
 void print_end_game_message(size_t score);
 
-#endif // !BOOM_H
 

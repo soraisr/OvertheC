@@ -1,35 +1,35 @@
-#ifndef CHANGE_CAPITAL_H
-#define CHANGE_CAPITAL_H
+#pragma once
 
 #define MAX_SIZE 100 
 /*
  *	Checks if a character is uppercase.
- *  @param c The character to check.
+ *  @param c const The character to check.
  *  @return 1 if the character is uppercase, 0 otherwise.
  */
-int is_char_uppercase(char c);
+int is_char_uppercase(const char c);
 
 /*  
  *  Checks if a character is alphabetic.
- *  @param c The character to check.
+ *  @param c const The character to check.
  *  @return 1 if the character is alphabetic, 0 otherwise.
  */
-int is_char_alphabetic(char c);
+int is_char_alphabetic(const char c);
 
 /*
  *	Changes the capitalization of characters in a string.
  *  @param str The string to change the capitalization of.
+ *  @return 1 if the capitalization was changed successfully, 0 otherwise.
  */
-void change_capital(char* str);
+int change_capital(char* str);
 
 /*
  *  Runs the change_capital function on the given input and prints the result.
  *  @param input The input string to change the capitalization of.
+ *  @return 1 if the capitalization was changed successfully, 0 otherwise.
  */
-void run_change_capital(const char* input);
+int run_change_capital(const char* input);
 
 /*
 * Runs unit tests.
 */
 void run_unit_tests();
-#endif // CHANGE_CAPITAL_H

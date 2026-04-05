@@ -8,7 +8,7 @@ int is_polindrome(static int num) {
     if (num < 0) {
 		return 0;
     }
-    if (0 == num % 10) {
+    if (num % 10 == 0) {
         return 0;
 	}
     int reverse_num = 0;
@@ -26,12 +26,18 @@ int get_int_from_user(int* out) {
     char* endptr;
     long value;
 
-    if (NULL == fgets(buffer, sizeof(buffer), stdin)) {
+    if (out == NULL) {
+        return 0;
+    }
+    if (fgets(buffer, sizeof(buffer), stdin) == NULL) {
         return 0;
     }
     errno = 0;
-    value = strtol(buffer, &endptr, 10);\
-    if ( 0 != errno || endptr == buffer) {
+    value = strtol(buffer, &endptr, 10);
+    if (value < INT_MIN || value > INT_MAX) {
+        return 0;
+    }
+    if (errno != 0 || endptr == buffer) {
         return 0;
     }
     while (*endptr != '\0') {
@@ -53,12 +59,12 @@ int main(void) {
 
     if (!run_tests()) {
         printf("Tests failed\n");
-        return 1;
+        return -1;
 	}
 	printf("Enter a number: ");
 	if (!get_int_from_user(&number)) {
         printf("Invalid input\n");
-        return 1;
+        return -1;
 	}
 	printf("You entered: %d\n", number);
     if (is_polindrome(number)) {
