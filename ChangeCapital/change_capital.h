@@ -1,7 +1,13 @@
 #pragma once
 #include <stdbool.h>
 
-#define MAX_SIZE 100 
+#define MAX_SIZE 10
+
+typedef enum {
+    CHANGE_CAPITAL_ERROR = 0,
+    CHANGE_CAPITAL_OK = 1
+} ChangeCapitalResult;
+
 /*
  *	Checks if a character is uppercase.
  *  @param c const The character to check.
@@ -21,14 +27,14 @@ bool is_char_alphabetic(const char c);
  *  @param str The string to change the capitalization of.
  *  @return 1 if the capitalization was changed successfully, 0 otherwise.
  */
-int change_capital(char* str);
+ChangeCapitalResult change_capital(char* str);
 
 /*
  *  Runs the change_capital function on the given input and prints the result.
  *  @param input The input string to change the capitalization of.
  *  @return 1 if the capitalization was changed successfully, 0 otherwise.
  */
-int run_change_capital(const char* input);
+ChangeCapitalResult run_change_capital(const char* input);
 
 /*
 * Runs unit tests.

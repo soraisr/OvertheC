@@ -3,11 +3,6 @@
 #include <stdio.h>
 #include <string.h>
 
-typedef enum {
-    CHANGE_CAPITAL_ERROR = 0,
-    CHANGE_CAPITAL_OK = 1
-} ChangeCapitalResult;
-
 bool is_char_uppercase(const char c) {
     return (c >= 'A') && (c <= 'Z');
 }
@@ -16,7 +11,7 @@ bool is_char_alphabetic(const char c) {
     return ((c >= 'A') && (c <= 'Z')) || ((c >= 'a') && (c <= 'z'));
 }
 
-int change_capital(char* str) {
+ChangeCapitalResult change_capital(char* str) {
     if (str == NULL) {
         return CHANGE_CAPITAL_ERROR;
     }
@@ -30,7 +25,7 @@ int change_capital(char* str) {
 	return CHANGE_CAPITAL_OK;
 }
 
-int run_change_capital(const char* input) {
+ChangeCapitalResult run_change_capital(const char* input) {
     char change_capital_array[MAX_SIZE] = { 0 };
 
     printf("The input is: %s\n", input);
