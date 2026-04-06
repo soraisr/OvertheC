@@ -45,7 +45,7 @@ int test_one_character(void) {
     return (0 == strcmp(str, "m"));
 }
 
-int test_input_with_non_alphabetic_characters() {
+int test_input_with_non_alphabetic_characters(void) {
     char str[] = "m1e2O3W4!";
     change_capital(str);
     return (0 == strcmp(str, "M1E2o3w4!"));
@@ -57,7 +57,7 @@ int test_only_symbols(void) {
     return strcmp(str, "1234!?") == 0;
 }
 
-int test_empty_string() {
+int test_empty_string(void) {
     char str[] = "";
     change_capital(str);
     return (0 == strcmp(str, ""));
