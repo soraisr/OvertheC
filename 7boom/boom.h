@@ -7,32 +7,32 @@
 /*
  * Checks whether a number contains the digit 7.
  * @param num The number to check.
- * @return 1 if num contains the digit 7, otherwise 0.
+ * @return bool 1 if num contains the digit 7, otherwise 0.
  */
-int has_digit_seven(int num);
+bool has_digit_seven(int num);
 
 /*
  * Checks whether a number is a "boom" number.
  * A boom number is divisible by 7 or contains the digit 7.
  * @param num The number to check.
- * @return 1 if num is a boom number, otherwise 0.
+ * @return bool 1 if num is a boom number, otherwise 0.
  */
-int is_boom(const int num);
+bool is_boom(const int num);
 
 /*
  * Checks whether the user's input is equal to "boom", case-insensitively.
  * @param input The input string to check.
- * @return 1 if input matches "boom", otherwise 0.
+ * @return bool 1 if input matches "boom", otherwise 0.
  */
-int is_input_boom(const char* input);
+bool is_input_boom(const char* input);
 
 /*
  * Converts a string to a number.
  * @param input The input string to convert.
- * @param out_num Pointer to a int variable where the converted number will be stored.
+ * @param out_num Pointer to a int32_t variable where the converted number will be stored.
  * @return 1 if conversion succeeded, otherwise 0.
  */
-int string_to_num(const char* input, int* out_num);
+int string_to_num(const char* input, int32_t* out_num);
 
 /**
  * Reads user input from standard input into a buffer.

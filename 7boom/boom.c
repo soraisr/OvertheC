@@ -2,10 +2,13 @@
 #include <string.h>
 #include <stdlib.h>
 #include <errno.h>
+#include <ctype.h>
 #include <limits.h>
+#include <stdbool.h>
+#include <stdint.h>
 #include "boom.h"
 
-int has_digit_seven(int num){
+bool has_digit_seven(int num){
     if (num < 0) {
         num = -num;
     }
@@ -19,29 +22,33 @@ int has_digit_seven(int num){
     return 0;
 }
 
-int is_boom(const int num) {
-    return ((0 == num % 7) || has_digit_seven(num));
+bool is_boom(const int num) {
+    return ((num % 7==0) || has_digit_seven(num));
 }
 
-int is_input_boom(const char* input){
+bool is_input_boom(const char* input)
+{
     int i = 0;
+	char lower[5] = { 0 };
 
-    while ((input[i] != '\0') && (BOOM_WORD[i] != '\0')){
-        char c = input[i];
+    if (input == NULL) return 0;
 
-        if (c >= 'A' && c <= 'Z'){
-            c = c + ('a' - 'A');
-        }
-        if (BOOM_WORD[i] != c){
-            return 0;
-        }
-        i++;
+    while ((input[i] != '\0') && i < 4)
+    {
+        lower[i] = (char)tolower((unsigned char)input[i]);
+		i++;
     }
+	lower[i] = '\0';
 
-    return ((input[i] == '\0')&& (BOOM_WORD[i] == '\0'));
+    if (input[i] != '\0')
+    {
+        return 0;
+	}
+
+    return strcmp(lower, BOOM_WORD) == 0;
 }
 
-int string_to_num(const char* input, int* out_num){
+int string_to_num(const char* input, int32_t* out_num){
     char* endptr;
     long num;
     errno = 0;
