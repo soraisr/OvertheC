@@ -6,13 +6,13 @@
 #include "find_pair_with_sum.h"
 #include "test.h"
 
-int is_valid_size(const size_t size) {
+bool is_valid_size(const size_t size) {
 	return size > 1 && size <= MAX_INPUT_SIZE;
 }
 
-int find_pair_with_sum(const int* array,const size_t size,const int target_sum, size_t* index1, size_t* index2) {
+FindPairResult find_pair_with_sum(const int* array,const size_t size,const int target_sum, size_t* index1, size_t* index2) {
 	if (array == NULL || index1 == NULL || index2 == NULL || !is_valid_size(size)) {
-		return 0;
+		return FIND_PAIR_INVALID_INPUT;
 	}
 	long sum = 0;
 	size_t left = 0;
@@ -22,26 +22,28 @@ int find_pair_with_sum(const int* array,const size_t size,const int target_sum, 
 		if (sum == target_sum) {
 			*index1 = left;
 			*index2 = right;
-			return 1;
+			return FIND_PAIR_FOUND;
 		} else if (sum < target_sum) {
 			left++;
 		} else {
 			right--;
 		}
 	}
-	return 0;
+	return FIND_PAIR_NOT_FOUND;
 }
 
-int array_from_argv(const int argc, const char* argv[], int* array, size_t* size, int* target_sum) {
-	if(argc < 3 || argv == NULL || array == NULL || size == NULL || target_sum == NULL) {
-		return 0;
+ParseResult array_from_argv(const int argc, const char* argv[], int* array, size_t* size, int* target_sum) {
+	if(argc < 3 || argv == NULL || array == NULL || size == NULL || target_sum == NULL) 
+	{
+		return INVALID_PARAMETERS;
 	}
 	size_t argc_u = (size_t)argc;
 	size_t arr_size = argc_u - 2;
 	if (!is_valid_size(arr_size)) {
-		return 0;
+		return INVALID_SIZE;
 	}
-	for (size_t i = 1; i < argc_u; i++) {
+	for (size_t i = 1; i < argc_u; i++)
+	{
 		char* end;
 		errno = 0;
 		long val = strtol(argv[i], &end, 10);
@@ -52,14 +54,19 @@ int array_from_argv(const int argc, const char* argv[], int* array, size_t* size
 			*target_sum = (int)val;
 		} else {
 			array[i - 1] = (int)val;
+			if (i > 1 && array[i - 2] > array[i - 1]) {
+				return UNSORTED_ARRAY;
+			}
 		}
 	}
 	*size = arr_size;
-	return 1; 
+	return PARSED_SUCCESS;
 }
 
-void print_array(const int* array,const size_t size) {
-	for (size_t i = 0; i < size; i++) {
+void print_array(const int* array,const size_t size)
+{
+	for (size_t i = 0; i < size; i++)
+	{
 		printf("%d ", array[i]);
 	}
 	printf("\n");
@@ -78,7 +85,8 @@ int main(int argc, char* argv[])
 
 	printf("Running unit tests...\n");
 	run_unit_tests();
-	if (!array_from_argv(argc, argv, arr, &arr_size, &sum)) {
+	if (!array_from_argv(argc, argv, arr, &arr_size, &sum)) 
+	{
 		printf("Invalid input. Please provide integers followed by a target sum.\n");
 		return -1;
 	}
@@ -87,10 +95,40 @@ int main(int argc, char* argv[])
 	print_array(arr, arr_size);
 	printf("\nTarget sum: %d\n", sum);
 
+	ParseResult parse_result = array_from_argv(argc, argv, arr, &arr_size, &sum);
 
-	if (!find_pair_with_sum(arr, arr_size, sum, &index1, &index2)) {
-		printf("No pair found with the given sum.\n");
+	if (parse_result != PARSED_SUCCESS) {
+		switch (parse_result) {
+		case INVALID_PARAMETERS:
+			printf("Invalid parameters.\n");
+			break;
+		case INVALID_SIZE:
+			printf("Invalid array size.\n");
+			break;
+		case PARSE_FAIL:
+			printf("Invalid number format.\n");
+			break;
+		case UNSORTED_ARRAY:
+			printf("Input array must be sorted.\n");
+			break;
+		default:
+			printf("Unknown error.\n");
+			break;
+		}
 		return -1;
+	}
+
+	FindPairResult result = find_pair_with_sum(arr, arr_size, sum, &index1, &index2);
+	switch (result)
+	{
+		case FIND_PAIR_INVALID_INPUT:
+		printf("Invalid input for finding pair.\n");
+		return -1;
+		case FIND_PAIR_NOT_FOUND:
+		printf("No pair found with the given sum.\n");
+		return 0;
+		case FIND_PAIR_FOUND:
+		break;
 	}
 	printf("Pair found with the given sum.\n");
 	printf("The pair is: %d and %d\n", arr[index1], arr[index2]);
