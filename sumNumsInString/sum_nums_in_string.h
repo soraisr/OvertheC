@@ -1,5 +1,4 @@
-#ifndef SUM_NUMS_IN_STRING_H
-#define SUM_NUMS_IN_STRING_H
+#pragma once
 
 #define MAX_INPUT_SIZE 100
 
@@ -13,11 +12,10 @@ int sum_numbers_in_string(const char* input);
 /*
 Gets a string input from the user and stores it in the provided buffer.
 @param buffer The buffer to store the user input.
-@param size The size of the buffer.
+@param const size The size of the buffer.
 @return 1 if the input was successfully read, 0 otherwise.
 */
-int get_string_from_user(char* buffer, int size);
+int get_string_from_user(char* buffer,const int size);
 
 void run_unit_tests();
 
-#endif // !SUM_NUMS_IN_STRING_H

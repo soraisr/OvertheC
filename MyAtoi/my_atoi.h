@@ -1,14 +1,13 @@
-#ifndef MY_ATOI_H
-#define MY_ATOI_H
+#pragma once
 
-#define MAX_INPUT_SIZE 100
+#define MAX_INPUT_SIZE 64
 
 /*
 Gets a string input from the user.
 @param buffer A pointer to a character array where the input string will be stored.
 @param size The maximum size of the input string (including the null terminator).
 */
-int get_string_from_user(char* buffer, int size);
+int get_string_from_user(char* buffer,const int size);
 
 /*
 * Converts a string to an integer.
@@ -20,5 +19,3 @@ int my_atoi(const char* str, int* out_value);
 
 /*Runs unit tests for the reverse_string function. */
 void run_unit_tests();
-
-#endif // !MY_ATOI_H

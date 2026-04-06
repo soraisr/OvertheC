@@ -3,16 +3,14 @@
 #include "tests.h"
 #include "change_capital.h"
 
-int run_test(const char* test_name, int (*func)(void)) {
-    int actual = func();
+int run_test(const char* test_name,const int (*func)(void)) {
+    int actual = 0;
+    if (test_name == NULL || func == NULL) {
+        return 0;
+    }
+    actual = func();
+    printf("[%s] %s\n", actual ? "PASS" : "FAIL", test_name);
 
-    if (actual)
-    {
-        printf("[PASS] %s\n", test_name);
-    }
-    else {
-        printf("[FAIL] %s\n", test_name);
-    }
     return actual;
 }
 
@@ -47,7 +45,7 @@ int test_one_character(void) {
     return (0 == strcmp(str, "m"));
 }
 
-int test_input_with_non_alphabetic_characters() {
+int test_input_with_non_alphabetic_characters(void) {
     char str[] = "m1e2O3W4!";
     change_capital(str);
     return (0 == strcmp(str, "M1E2o3w4!"));
@@ -59,7 +57,7 @@ int test_only_symbols(void) {
     return strcmp(str, "1234!?") == 0;
 }
 
-int test_empty_string() {
+int test_empty_string(void) {
     char str[] = "";
     change_capital(str);
     return (0 == strcmp(str, ""));

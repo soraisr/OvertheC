@@ -3,16 +3,15 @@
 #include "tests.h"
 #include "reverse_string.h"
 
-int run_test(const char* test_name, int (*func)(void)) {
-    int actual = func();
-
-    if (actual)
-    {
-        printf("[PASS] %s\n", test_name);
-    } else {
-        printf("[FAIL] %s\n", test_name);
+int run_test(const char* test_name,const int (*func)(void)) {
+    int actual = 0;
+    if (test_name == NULL || func == NULL) {
+        return 0;
     }
-	return actual;
+    actual = func();
+    printf("[%s] %s\n", actual ? "PASS" : "FAIL", test_name);
+
+    return actual;
 }
 
 int test_reverse_string(void) {

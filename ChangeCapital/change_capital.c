@@ -3,38 +3,39 @@
 #include <stdio.h>
 #include <string.h>
 
-int is_char_uppercase(char c) {
+bool is_char_uppercase(const char c) {
     return (c >= 'A') && (c <= 'Z');
 }
 
-int is_char_alphabetic(char c) {
+bool is_char_alphabetic(const char c) {
     return ((c >= 'A') && (c <= 'Z')) || ((c >= 'a') && (c <= 'z'));
 }
 
-void change_capital(char* str) {
-    if (NULL == str) {
-        return;
+ChangeCapitalResult change_capital(char* str) {
+    if (str == NULL) {
+        return CHANGE_CAPITAL_ERROR;
     }
     for (int i = 0; str[i] != '\0'; i++) {
         if (!is_char_alphabetic(str[i])) {
             continue;
         }
 
-        if (is_char_uppercase(str[i])) {
-            str[i] = str[i] - ('A' - 'a');
-        } else {
-            str[i] = str[i] + ('A' - 'a');
-        }
+        str[i] = is_char_uppercase(str[i]) ? str[i] + ('a' - 'A') : str[i] - ('a' - 'A');
     }
+	return CHANGE_CAPITAL_OK;
 }
 
-void run_change_capital(const char* input) {
+ChangeCapitalResult run_change_capital(const char* input) {
     char change_capital_array[MAX_SIZE] = { 0 };
 
     printf("The input is: %s\n", input);
     strncpy_s(change_capital_array, sizeof(change_capital_array), input, _TRUNCATE);
-    change_capital(change_capital_array);
+    if (!change_capital(change_capital_array)) {
+        printf("Error: change_capital failed\n");
+        return CHANGE_CAPITAL_ERROR;
+	}
     printf("The output is: %s\n", change_capital_array);
+	return CHANGE_CAPITAL_OK;
 }
 
 void run_unit_tests() {
@@ -42,12 +43,17 @@ void run_unit_tests() {
 }
 
 int main(int argc, char* argv[]) {
+	printf("Running unit tests...\n");
+    run_unit_tests();
+
     if (argc < 2) {
-        printf("Please give an input\n");
-        return 1;
+		printf("Usage: %s <input_string>\n", argv[0]);
+        return -1;
     }
 
-    run_unit_tests();
-    run_change_capital(argv[1]);
+    if (!run_change_capital(argv[1])) {
+        printf("Error: run_change_capital failed\n");
+        return -1;
+	}
     return 0;
 }

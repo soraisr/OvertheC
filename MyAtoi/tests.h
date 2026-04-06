@@ -1,7 +1,6 @@
-#ifndef TESTS_H
-#define TESTS_H
+#pragma once 
 
-int run_test(const char* test_name, int (*func)(void));
+int run_test(const char* test_name,const int (*func)(void));
 
 int test_valid_input(void);
 
@@ -20,5 +19,3 @@ int string_with_leading_minus(void);
 int string_with_only_sign(void);
 
 int tests(void);
-
-#endif // TESTS_H
