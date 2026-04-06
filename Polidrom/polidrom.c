@@ -4,7 +4,7 @@
 #include "polidrom.h"
 #include "test.h"
 
-int is_polindrome(static int num) {
+int is_polindrome(const int num) {
     if (num < 0) {
 		return 0;
     }
